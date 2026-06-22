@@ -1,46 +1,79 @@
-# OOP_LB
+# Фабрика роботів
 
-This repository contains a simple robots game with a C++ backend and a Python frontend.
+**Фабрика роботів** — це 2D puzzle-гру з редактором рівнів.
+Проєкт складається з двох частин:
 
-## Build (Windows, PowerShell)
+- **backend** — рушій гри на C++17;
+- **frontend** — графічний інтерфейс на Python/Tkinter.
 
-You can build the backend with CMake and a generator that supports your toolchain (e.g., Visual Studio, Ninja).
+## Що вміє проєкт
 
-Open PowerShell in the `project` directory and run:
+- створювати, зберігати й завантажувати рівні у форматі JSON;
+- імпортувати готові рівні;
+- запускати рівень і керувати ходом гри;
+- редагувати рівні через вбудований редактор;
+- показувати стан світу: стіни, цілі, коробки та роботів.
+
+## Вимоги
+
+- Windows;
+- CMake 3.14 або новіший;
+- компілятор з підтримкою C++17;
+- Python 3.10+;
+- Tkinter (зазвичай уже входить у стандартну поставку Python на Windows).
+
+## Структура проєкту
+
+- `backend/` — C++ код гри та логіки;
+- `frontend/` — Python-інтерфейс;
+- `frontend/levels/` — збережені рівні у JSON;
+- `frontend/menu.py` — головна точка запуску інтерфейсу;
+- `frontend/editor.py` — редактор рівнів.
+
+## Збірка backend
+
+У PowerShell виконайте команди з папки `project/backend`:
 
 ```powershell
-# Create build directory
-mkdir build; cd build
-
-# Configure (use -G "Ninja" or another generator if you prefer)
+mkdir build
+cd build
 cmake ..
-
-# Build
 cmake --build . --config Release
-
-# Run the backend (example)
-# The executable will be in build/backend/ (generator-dependent). Adjust the path if necessary.
-.
-# Example (MSVC with default layout):
-# .\backend\Release\oop_backend.exe
 ```
 
-## Running the frontend
+Після збірки буде створено виконуваний файл `oop_backend.exe` у папці збірки.
 
-The frontend is a set of Python scripts under `frontend/`. If the frontend requires external packages, install them with:
+> Важливо: фронтенд за замовчуванням очікує backend за шляхом, який задано в `frontend/menu.py` у змінній `BACKEND_EXEC`.
+> Якщо ви збираєте проєкт в іншу папку, цей шлях потрібно оновити.
+
+## Запуск фронтенду
+
+Після збірки backend відкрийте PowerShell у папці `project/frontend` і запустіть:
 
 ```powershell
-cd frontend
-python -m pip install -r requirements.txt
+python menu.py
 ```
 
-Then run the client (example):
+Після цього відкриється головне меню гри.
 
-```powershell
-python client.py
-```
+## Як користуватися
 
-## Notes
+1. Запустіть головне меню.
+2. Відкрийте список рівнів або створіть новий рівень у редакторі.
+3. Збережіть рівень у JSON.
+4. Запустіть рівень через меню гри.
+5. Керуйте роботами й перевіряйте результат проходження.
 
-- The backend uses `nlohmann/json`. CMake uses FetchContent to download it if not provided by the system.
-- If you prefer to use vcpkg or system-installed packages, remove the FetchContent block and link against your installed library.
+## Технології
+
+- **C++17**
+- **Python 3**
+- **Tkinter**
+- **CMake**
+- **nlohmann/json**
+
+## Примітки
+
+- Python-залежності додатково встановлювати не потрібно: у `frontend/requirements.txt` зараз немає сторонніх пакетів.
+- Якщо backend не запускається, перевірте шлях до `oop_backend.exe` у `frontend/menu.py`.
+- Якщо рівні не відображаються, переконайтеся, що вони лежать у `frontend/levels/`.
